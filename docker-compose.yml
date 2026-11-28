@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      TAPE_DB: /data/tapes.db
+    volumes:
+      - tape-data:/data
+    restart: unless-stopped
+
+volumes:
+  tape-data:
